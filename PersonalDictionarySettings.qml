@@ -107,13 +107,38 @@ PluginSettings {
     SelectionSetting {
         settingKey: "actionMode"
         label: "Action on Select"
-        description: "What happens when you select a shortcut from the launcher."
+        description: "What happens when you select a shortcut from the launcher.<br><i><font color=\"" + Theme.primary + "\">Note: You can use Shift+Enter when using 'Copy' to copy &amp; paste directly.</font></i>"
         defaultValue: "copy"
         options: [
-            { label: "Copy to clipboard",          value: "copy" },
-            { label: "Copy & Paste",  value: "copyPaste" },
-            { label: "Paste only (wtype)",          value: "paste" }
+            { label: "Copy", value: "copy" },
+            { label: "Paste only (wtype)", value: "paste" }
         ]
+    }
+
+    Rectangle {
+        width: parent.width
+        height: 1
+        color: Theme.outline
+        opacity: 0.3
+    }
+
+    // -------------------------------------------------------------------------
+    // Clipboard Search
+    // -------------------------------------------------------------------------
+
+    StyledText {
+        width: parent.width
+        text: "Clipboard Search"
+        font.pixelSize: Theme.fontSizeMedium
+        font.weight: Font.Medium
+        color: Theme.surfaceText
+    }
+
+    ToggleSetting {
+        settingKey: "clipboardEnabled"
+        label: "Show Clipboard Results"
+        description: "Search clipboard history alongside your shortcuts."
+        defaultValue: true
     }
 
     Rectangle {
