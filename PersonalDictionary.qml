@@ -78,7 +78,7 @@ QtObject {
                     categories: ["Personal Dictionary"],
                     _preScored: 900 - index
                 };
-            }).slice(0, 50);
+            }).concat([addNewEntryItem()]).slice(0, 50);
         }
 
         const lowerQuery = query.trim().toLowerCase();
@@ -114,7 +114,19 @@ QtObject {
         }
 
         results.sort((a, b) => b._preScored - a._preScored);
+        results.push(addNewEntryItem());
         return results.slice(0, 50);
+    }
+
+    function addNewEntryItem() {
+        return {
+            name: "Add new shortcut",
+            icon: "material:add_circle_outline",
+            comment: "Open plugin settings to add a new shortcut",
+            action: "settings:open",
+            categories: ["Personal Dictionary"],
+            _preScored: 1  
+        };
     }
 
     function executeItem(item) {
@@ -137,6 +149,9 @@ QtObject {
 
             if (actionMode === "copy")
                 ToastService?.showInfo("Copied to clipboard", actionData.substring(0, 50));
+        } else if (actionType === "settings") {
+            // Open DMS Settings → Plugins → Personal Dictionary
+            Quickshell.execDetached(["dms", "ipc", "call", "settings", "openWith", "plugins"]);
         }
     }
 
