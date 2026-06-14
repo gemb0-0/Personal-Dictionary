@@ -1,0 +1,15 @@
+{
+    "id": "personalDictionary",
+    "name": "Personal Dictionary",
+    "description": "Text expander for the launcher — define shortcuts that expand to longer text and copy to clipboard",
+    "version": "1.0.0",
+    "author": "gemb0_0",
+    "icon": "dictionary",
+    "type": "launcher",
+    "trigger": "",
+    "viewMode": "list",
+    "viewModeEnforced": false,
+    "component": "./PersonalDictionary.qml",
+    "settings": "./PersonalDictionarySettings.qml",
+    "permissions": ["settings_read", "settings_write"]
+}
