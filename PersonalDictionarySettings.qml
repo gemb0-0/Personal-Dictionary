@@ -13,6 +13,9 @@ PluginSettings {
     // don't always trigger QML Repeater updates on their own)
     property int entryVersion: 0
 
+    // Error message shown when add fails (e.g. duplicate shortcut)
+    property string errorMessage: ""
+
     // Computed model that re-evaluates when entryVersion changes
     readonly property var entriesModel: {
         void(entryVersion);  // create binding dependency
@@ -43,18 +46,23 @@ PluginSettings {
     }
 
     function addEntry(shortcut, text) {
-        if (!shortcut || shortcut.trim().length === 0) return;
-        if (!text || text.trim().length === 0) return;
+        if (!shortcut || shortcut.trim().length === 0) return false;
+        if (!text || text.trim().length === 0) return false;
 
         // Check for duplicate shortcut
         for (let i = 0; i < entries.length; i++) {
-            if (entries[i].shortcut === shortcut.trim()) return;
+            if (entries[i].shortcut === shortcut.trim()) {
+                errorMessage = "Shortcut '" + shortcut.trim() + "' already exists.";
+                return false;
+            }
         }
 
+        errorMessage = "";
         var updated = entries.slice();
         updated.push({ shortcut: shortcut.trim(), text: text.trim() });
         entries = updated;
         saveEntries();
+        return true;
     }
 
     function removeEntry(index) {
@@ -176,6 +184,7 @@ PluginSettings {
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeSmall
                 clip: true
+                onTextChanged: root.errorMessage = ""
                 verticalAlignment: TextInput.AlignVCenter
 
                 Text {
@@ -239,12 +248,22 @@ PluginSettings {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    root.addEntry(shortcutInput.text, textInput.text);
-                    shortcutInput.text = "";
-                    textInput.text = "";
+                    if (root.addEntry(shortcutInput.text, textInput.text)) {
+                        shortcutInput.text = "";
+                        textInput.text = "";
+                    }
                 }
             }
         }
+    }
+
+    // Duplicate shortcut error message
+    StyledText {
+        visible: root.errorMessage.length > 0
+        width: parent.width
+        text: root.errorMessage
+        font.pixelSize: Theme.fontSizeSmall
+        color: Theme.error
     }
 
     Rectangle {

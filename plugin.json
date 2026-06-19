@@ -6,6 +6,8 @@
     "author": "gemb0_0",
     "icon": "dictionary",
     "type": "launcher",
+    "capabilities": ["launcher"],
+    "requires_dms": ">=1.4.0",
     "trigger": "",
     "viewMode": "list",
     "viewModeEnforced": false,
