@@ -11,6 +11,16 @@ A text expander plugin for the [DankMaterialShell](https://danklinux.com) (DMS) 
   - **Paste only** — Types the text directly into the focused window using `wtype`, without touching your clipboard.
 - **Direct Paste Shortcut** — Press `Shift+Enter` on any result to paste it immediately, even when set to copy-only mode.
 
+## Screenshots
+
+**Launcher search** — type a shortcut to instantly find and copy/paste the expanded text:
+
+![Launcher search showing Personal Dictionary results](screenshot2.png)
+
+**Plugin settings** — configure trigger, action mode, clipboard search, and manage entries:
+
+![Personal Dictionary plugin settings panel](screenshot1.png)
+
 ## Requirements
 
 - **DankMaterialShell** `>= 1.4.0`
