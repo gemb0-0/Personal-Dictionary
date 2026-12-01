@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -235,7 +236,7 @@ PluginSettings {
             radius: Theme.cornerRadius
             color: addMouseArea.containsMouse ? Theme.primaryContainer : Theme.surfaceContainerHighest
 
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: "add"
                 size: 20
@@ -350,7 +351,7 @@ PluginSettings {
                         color: deleteMouseArea.containsMouse ? Theme.errorContainer : "transparent"
                         anchors.verticalCenter: parent.verticalCenter
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: "close"
                             size: 16
